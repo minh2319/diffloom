@@ -1,3 +1,4 @@
+import fs from 'node:fs/promises';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import type {
@@ -558,6 +559,17 @@ describe('features', () => {
       'secret src/a.ts:2',
     ]);
     expect(JSON.stringify(warnings)).not.toContain(secret);
+  });
+
+  it('never locks the index to refresh, so Git commands in a terminal are not disturbed', async () => {
+    await repo.write('f', '1');
+    repo.commitAll('base');
+    const soon = new Date(Date.now() + 5000);
+    await fs.utimes(path.join(repo.dir, 'f'), soon, soon); // Git would like to note this down
+    const index = path.join(repo.dir, '.git', 'index');
+    const before = await fs.readFile(index);
+    await repo.call({ type: 'getRepoStatus' });
+    expect((await fs.readFile(index)).equals(before)).toBe(true);
   });
 
   it('finds repositories nested in a workspace folder', async () => {

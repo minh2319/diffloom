@@ -66,6 +66,8 @@ export async function runGit(
         env: {
           ...process.env,
           GIT_TERMINAL_PROMPT: '0',
+          // A refresh in the background must not lock the index while the user runs Git in a terminal
+          GIT_OPTIONAL_LOCKS: '0',
           LC_ALL: 'C',
           ...env,
         },

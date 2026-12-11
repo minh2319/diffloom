@@ -26,6 +26,7 @@
 ### Fixed
 - Several cases in which reverting, staging or switching could lose uncommitted work.
 - Pull, rebase and merge keep the staged part of your changes.
+- Git commands in a terminal no longer fail with "index.lock exists" while DiffLoom refreshes.
 - A refresh no longer drops the older commits you had loaded in the log.
 - Colours that could not be read in the light theme.
 

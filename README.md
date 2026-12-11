@@ -1,62 +1,92 @@
-# DiffLoom
+<p align="center">
+  <img src="media/icon.png" width="96" alt="DiffLoom logo">
+</p>
 
-A full Git workspace inside VS Code, Antigravity, Cursor and Windsurf: commit window, editable side-by-side diff, 3-way merge, branch graph, stash, and an Undo for the Git actions that usually have none.
+<h1 align="center">DiffLoom</h1>
 
-DiffLoom is a preview release. It changes real repositories, so please [read the limits](#known-limits) first.
+<p align="center">
+  <strong>A full Git workspace inside your editor, with an Undo for almost everything.</strong><br>
+  For VS Code, Antigravity, Cursor and Windsurf.
+</p>
 
-![Side-by-side diff with the commit panel](media/screenshots/diff.png)
+<p align="center">
+  <a href="https://github.com/minh2319/diffloom/actions/workflows/ci.yml"><img src="https://github.com/minh2319/diffloom/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
+  <a href="https://github.com/minh2319/diffloom/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-3574f0" alt="MIT license"></a>
+</p>
 
-## What you can do
+<p align="center">
+  <img src="media/screenshots/diff.png" alt="The commit panel next to an editable side-by-side diff">
+</p>
 
-### Undo Git actions
-DiffLoom saves your work before every action that could lose it: revert, reset, rebase, pull, branch switch, commit. Press **Undo** right after, or open the **Recovery** tab later to see what differs and take back one file or everything. Entries stay in your own repository for 30 days (the last 100) and are never pushed.
+See what changed, fix it in the diff, commit only the lines you mean, and look back through history without leaving the editor.
 
-### Commit exactly what you mean
-- Tick files, single changes, or single lines into the commit.
-- Keep work apart with **changelists**: drag files between lists, choose the one that new changes go to, and commit a list on its own with its own message.
-- Get a warning before you commit conflict markers, debugger statements and similar leftovers.
-- **Add to Older Commit**: select lines, and DiffLoom finds the commit that wrote that code and adds your change to it. If it does not fit there, nothing happens.
-- Amend, commit and push, reuse earlier messages, or let DiffLoom suggest one.
+> DiffLoom is a preview release. It changes real repositories, so please read the [known limits](#known-limits) first.
 
-![Adding a change to the commit that wrote the code](media/screenshots/older-commit.png)
+## Highlights
 
-### Read and edit diffs
-- Side by side with connecting ribbons, or unified. Syntax colours and changed words in both.
-- The right side is editable. Save with `Ctrl+S` / `⌘S`, or put back a change with one click.
-- Compare with any branch, ignore whitespace, fold unchanged code, and show blame next to the code.
-- `F7` and `Shift+F7` walk through all changes in all files.
+### Put a fix in the commit it belongs to
 
-### Resolve conflicts
-Yours, result and theirs in three columns. Accept either side or both, apply everything that does not conflict in one click, then continue, skip or abort the merge or rebase from the banner.
+Spotted a mistake from three commits ago? Select the lines and press **Add to Older Commit**. DiffLoom finds the commit that wrote that code and adds your fix to it. Your other changes stay as they are, and one click undoes it. If the fix does not fit there, nothing happens.
 
-### Explore history
-- Branch graph with filters for text, author, path, date, and code that was added or removed.
-- Interactive rebase by drag and drop, cherry-pick, revert, reset, and a new branch from any commit.
-- History of a single file, or of the lines you select, also from before they moved or the file was renamed.
-- A stash manager that shows what is inside each stash.
+![Selecting a line, adding it to an older commit, then undoing it](media/screenshots/older-commit.gif)
+
+### Ask a few lines where they came from
+
+Select any lines and press **History** to see only the commits that changed them, even from before they moved or the file was renamed.
+
+![Selecting three lines and stepping through the commits that changed them](media/screenshots/line-history.gif)
+
+### Undo Git itself
+
+DiffLoom saves your work before actions that could lose it, such as revert, reset, rebase, pull and commit. Press **Undo** right after, or open the **Recovery** tab later to take back one file or everything. These recovery points stay in your own repository for 30 days (the last 100) and are never pushed.
+
+### Resolve conflicts with a clear view
+
+Yours, the result and theirs, side by side. Apply everything that does not conflict in one click, then choose a side, or both, for the rest.
+
+![Three-way merge with one conflict left](media/screenshots/merge.png)
+
+### Read history at a glance
+
+A branch graph with filters for text, author, path, date, and code that was added or removed. Open any commit to see its files and its diff.
 
 ![Branch graph, commit details and diff](media/screenshots/log.png)
 
-## Getting started
+## Everything else
 
-1. Open a folder that contains a Git repository.
-2. Click the DiffLoom icon in the Activity Bar.
-3. Pick a file to see its diff.
+| | |
+|---|---|
+| **Commit** | Tick files, single changes or single lines. Amend, push, reuse earlier messages, or get one suggested. |
+| **Changelists** | Keep work apart in named lists, each with its own message, and commit one at a time. |
+| **Checks** | A warning before you commit conflict markers, debugger statements and similar leftovers. |
+| **Diff** | Side by side or unified, with syntax colours, changed words, folding and blame. Edit the right side directly. |
+| **Compare** | Any file with any branch, or an old commit with your local copy. |
+| **Rewrite** | Interactive rebase by drag and drop, cherry-pick, revert and reset. |
+| **Stash** | See what is inside each stash before you apply it. |
+| **Look** | Dark and light themes that follow your editor. |
+
+## Get started
+
+1. Open the Extensions view, search for **DiffLoom** and install it.
+2. Open a folder that contains a Git repository.
+3. Click the DiffLoom icon in the Activity Bar and pick a file.
 
 You need Git on your computer. DiffLoom uses the same one as your editor (the `git.path` setting). For private remotes, sign in once with a credential helper or an SSH agent: DiffLoom never asks for passwords.
 
-| Key | Action |
-|---|---|
-| `F7` / `Shift+F7` | Next / previous change |
-| `Ctrl+Enter` / `⌘Enter` | Commit |
-| `Ctrl+Shift+Enter` / `⇧⌘Enter` | Commit and push |
-| `Ctrl+S` / `⌘S` | Save the edited file |
-| `F5` | Refresh |
-| Arrows, `Space`, `Enter` | Move in the file list, include, open |
+### Shortcuts
 
-## Settings
+| Windows, Linux | macOS | Action |
+|---|---|---|
+| `F7` / `Shift+F7` | `F7` / `⇧F7` | Next or previous change, across files |
+| `Ctrl+Enter` | `⌘Enter` | Commit |
+| `Ctrl+Shift+Enter` | `⇧⌘Enter` | Commit and push |
+| `Ctrl+S` | `⌘S` | Save the edited file |
+| `F5` | `F5` | Refresh |
+| Arrows, `Space`, `Enter` | Arrows, `Space`, `Enter` | Move in the file list, include, open |
 
-| Setting | Default | |
+### Settings
+
+| Setting | Default | What it does |
 |---|---|---|
 | `diffloom.useAiForCommitMessages` | `true` | Lets **Suggest** use the AI model of your editor |
 
@@ -68,24 +98,23 @@ There is one exception, and only when you press **Suggest**: if your editor offe
 
 ## Known limits
 
-- Add to Older Commit does not work across a merge, or for a commit in which the file had another name. It does not run commit hooks, and signed commits lose their signature.
+- **Add to Older Commit** does not work across a merge, or for a commit in which the file had another name. It does not run commit hooks, and signed commits lose their signature.
 - Recovery does not cover ignored files, or new files over 20 MB.
-- The unified view is for reading, staging and reverting; type in the side-by-side view.
+- The unified view is for reading, staging and reverting. Type in the side-by-side view.
 - Files over 500,000 characters have no syntax colours in the unified view.
 
-## Development
+## Contribute
+
+Found a problem or missing something? [Open an issue](https://github.com/minh2319/diffloom/issues). To build it yourself:
 
 ```bash
-npm install
-npm run typecheck
+npm ci
 npm test
-npm run build
+npx vsce package --no-dependencies
 ```
 
-After a build, run the editor with `--extensionDevelopmentPath=<this folder>`. `PROGRESS.md` describes the architecture.
+[PROGRESS.md](PROGRESS.md) explains how the code is organised, and [CHANGELOG.md](CHANGELOG.md) lists what is new.
 
 ## License
 
-MIT. Bundled libraries and fonts are listed in `THIRD_PARTY_NOTICES.txt`.
-
-DiffLoom is inspired by the Git tools in JetBrains IDEs. It is an independent project, not affiliated with or endorsed by JetBrains. JetBrains and the names of its products are trademarks of JetBrains s.r.o.
+[MIT](LICENSE)

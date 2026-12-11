@@ -39,7 +39,9 @@ describe('undo and recovery', () => {
   });
 
   it('brings back deleted untracked files, executables, symlinks and odd names', async () => {
-    const odd = 'thư mục/[x] a\tb.txt';
+    // Windows has no tabs in file names, and no executable bit
+    const isWindows = process.platform === 'win32';
+    const odd = isWindows ? 'thư mục/[x] a b.txt' : 'thư mục/[x] a\tb.txt';
     await repo.write(odd, 'odd\n');
     await repo.write('run.sh', 'echo\n');
     await fs.chmod(path.join(repo.dir, 'run.sh'), 0o755);
@@ -51,7 +53,9 @@ describe('undo and recovery', () => {
 
     await undo(id);
     expect(await repo.read(odd)).toBe('odd\n');
-    expect((await fs.stat(path.join(repo.dir, 'run.sh'))).mode & 0o111).not.toBe(0);
+    if (!isWindows) {
+      expect((await fs.stat(path.join(repo.dir, 'run.sh'))).mode & 0o111).not.toBe(0);
+    }
     expect(await fs.readlink(path.join(repo.dir, 'link'))).toBe('a.txt');
     expect(await fs.readFile(path.join(repo.dir, 'bin.dat'))).toEqual(Buffer.from([0, 255, 13, 10, 1]));
     expect(repo.git('diff', '--cached', '--name-only')).toBe('');
