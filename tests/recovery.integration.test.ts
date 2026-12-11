@@ -42,6 +42,7 @@ describe('undo and recovery', () => {
     // Windows has no tabs in file names, and no executable bit
     const isWindows = process.platform === 'win32';
     const odd = isWindows ? 'thư mục/[x] a b.txt' : 'thư mục/[x] a\tb.txt';
+    repo.git('config', 'core.symlinks', 'true'); // Off by default in Git for Windows
     await repo.write(odd, 'odd\n');
     await repo.write('run.sh', 'echo\n');
     await fs.chmod(path.join(repo.dir, 'run.sh'), 0o755);
