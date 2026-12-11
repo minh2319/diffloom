@@ -1,3 +1,4 @@
+import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import type {
   BranchListItem,
@@ -393,7 +394,8 @@ describe('features', () => {
     expect(await repo.read('docs')).toBe('edited\n');
   });
 
-  it('ignores exactly the chosen file when its name looks like a pattern', async () => {
+  // Windows does not allow * in file names
+  it.skipIf(process.platform === 'win32')('ignores exactly the chosen file when its name looks like a pattern', async () => {
     for (const name of ['[id].ts', 'i.ts', '#notes', '!important', 'a*b', 'aXb']) {
       await repo.write(name, 'x');
     }
@@ -562,7 +564,7 @@ describe('features', () => {
     const inner = await TestRepo.create();
     repo.git('clone', '-q', inner.dir, 'packages/inner');
     repo.git('clone', '-q', inner.dir, 'node_modules/dep');
-    expect(await findNestedRepos(repo.dir)).toEqual([`${repo.dir}/packages/inner`]);
+    expect(await findNestedRepos(repo.dir)).toEqual([path.join(repo.dir, 'packages', 'inner')]);
   });
 
   it('notices commits made in a linked worktree', async () => {

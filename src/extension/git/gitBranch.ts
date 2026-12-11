@@ -71,17 +71,6 @@ async function conflictOr(repoRoot: string, what: string, err: unknown): Promise
   throw err;
 }
 
-/** Git reports success even when uncommitted edits could not be put back on top of the result. */
-function completed(output: string, message: string): RebaseRunResult {
-  if (/autostash resulted in conflicts/i.test(output)) {
-    return {
-      status: 'conflict',
-      message: `${message}, but your uncommitted edits conflict with it. They are safe in the stash.`,
-    };
-  }
-  return { status: 'completed', message };
-}
-
 /**
  * `--autostash` puts uncommitted edits back as not staged. This stages again what was staged before,
  * all of it or, when it no longer fits the new files, nothing.
@@ -96,7 +85,17 @@ async function keepStaged(
       '--src-prefix=a/', '--dst-prefix=b/'],
     { encoding: 'buffer', maxBuffer: 200 * 1024 * 1024 },
   );
-  const result = await run();
+  const lastStash = () => readLine(repoRoot, ['rev-parse', '--verify', '--quiet', 'refs/stash']);
+  const stashBefore = await lastStash();
+  let result = await run();
+  // Git reports success even when it could not put the edits back. It then keeps them in the stash,
+  // which is a safer sign than its messages: those differ between versions.
+  if (result.status === 'completed' && (await lastStash()) !== stashBefore) {
+    result = {
+      status: 'conflict',
+      message: `${result.message}, but your uncommitted edits conflict with it. They are safe in the stash.`,
+    };
+  }
   if (staged.stdout.length === 0 || result.status !== 'completed') {
     return result;
   }
@@ -121,12 +120,12 @@ export async function mergeBranch(repoRoot: string, rawBranch: string): Promise<
   try {
     return await keepStaged(repoRoot, async () => {
       const res = await runGit(repoRoot, ['merge', '--no-edit', '--autostash', branch]);
-      return completed(
-        `${res.stdout}\n${res.stderr}`,
-        /already up to date/i.test(String(res.stdout))
+      return {
+        status: 'completed',
+        message: /already up to date/i.test(String(res.stdout))
           ? `Already up to date with ${branch}`
           : `Merged ${branch}`,
-      );
+      };
     });
   } catch (err) {
     return conflictOr(repoRoot, 'Merge', err);
@@ -138,7 +137,7 @@ export async function rebaseBranch(repoRoot: string, rawOnto: string): Promise<R
   return keepStaged(repoRoot, async () => {
     const res = await runRebaseStep(repoRoot, ['rebase', '--autostash', onto]);
     if (res.exitCode === 0) {
-      return completed(`${res.stdout}\n${res.stderr}`, `Rebased onto ${onto}`);
+      return { status: 'completed', message: `Rebased onto ${onto}` };
     }
     const text = res.stderr.trim() || res.stdout.trim() || 'Rebase failed.';
     return conflictOr(repoRoot, 'Rebase', new GitError('REBASE_FAILED', text, res.stderr));
@@ -176,12 +175,12 @@ export async function pullRemote(repoRoot: string, strategy?: PullStrategy): Pro
       args.push('--ff');
     }
   }
-  const pull = async () => {
+  const pull = async (): Promise<RebaseRunResult> => {
     const res = await runGit(repoRoot, args);
-    return completed(
-      `${res.stdout}\n${res.stderr}`,
-      /already up to date/i.test(String(res.stdout)) ? 'Already up to date' : 'Pulled latest changes',
-    );
+    return {
+      status: 'completed',
+      message: /already up to date/i.test(String(res.stdout)) ? 'Already up to date' : 'Pulled latest changes',
+    };
   };
   try {
     return await (strategy ? keepStaged(repoRoot, pull) : pull());

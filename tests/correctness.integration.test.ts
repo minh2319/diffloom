@@ -133,7 +133,8 @@ describe('correctness', () => {
       expect(git('status', '--short')).toBe(' M m.txt\n');
     });
 
-    it('keeps the executable bit when staging a hunk of an untracked script', async () => {
+    // Windows has no executable bit
+    it.skipIf(process.platform === 'win32')('keeps the executable bit when staging a hunk of an untracked script', async () => {
       await write('z', 'z');
       commitAll('base');
       await write('x.sh', 'echo\n');
