@@ -108,7 +108,7 @@ describe('mergeEngine 3-way logic', () => {
 
 describe('Git 3-way merge conflict integration', () => {
   it('detects UU and DU conflicts, loads stages 1/2/3 with branch labels, and resolves cleanly', async () => {
-    const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'diffloom-merge-'));
+    const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'gitdesk-merge-'));
     tempDirs.push(dir);
     await execFileAsync('git', ['init', '-b', 'main'], { cwd: dir });
     await execFileAsync('git', ['config', 'user.name', 'Test User'], { cwd: dir });

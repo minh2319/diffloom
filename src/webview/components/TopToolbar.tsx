@@ -132,7 +132,7 @@ export function TopToolbar({ compact = false }: { compact?: boolean }) {
           </button>
         )}
 
-        {!compact && <span className="dl-brand">DiffLoom</span>}
+        {!compact && <span className="dl-brand">GitDesk</span>}
 
         {!compact && (
           <div

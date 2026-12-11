@@ -21,7 +21,7 @@ afterEach(async () => {
 
 describe('gitBlame & Git operation state integration', () => {
   it('annotates committed lines by different authors and local uncommitted edits', async () => {
-    const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'diffloom-blame-'));
+    const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'gitdesk-blame-'));
     tempDirs.push(dir);
     await execFileAsync('git', ['init', '-b', 'main'], { cwd: dir });
     await execFileAsync('git', ['config', 'user.name', 'Alice'], { cwd: dir });
@@ -66,7 +66,7 @@ describe('gitBlame & Git operation state integration', () => {
   });
 
   it('detects merge-in-progress state and supports aborting and continuing after resolution', async () => {
-    const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'diffloom-op-'));
+    const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'gitdesk-op-'));
     tempDirs.push(dir);
     await execFileAsync('git', ['init', '-b', 'main'], { cwd: dir });
     await execFileAsync('git', ['config', 'user.name', 'Dev'], { cwd: dir });

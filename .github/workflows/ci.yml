@@ -45,8 +45,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npx vsce package --no-dependencies --out diffloom.vsix
+      - run: npx vsce package --no-dependencies --out gitdesk.vsix
       - uses: actions/upload-artifact@v7
         with:
-          name: diffloom-vsix
-          path: diffloom.vsix
+          name: gitdesk-vsix
+          path: gitdesk.vsix

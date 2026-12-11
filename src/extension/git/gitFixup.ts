@@ -227,7 +227,7 @@ export async function fixupCommit(
     'utf8',
   ).toString('latin1');
 
-  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'diffloom-fixup-'));
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'gitdesk-fixup-'));
   let newHead: string | null = null;
   let newTarget = '';
   try {
@@ -291,7 +291,7 @@ export async function fixupCommit(
   await runGit(repoRoot, [
     'update-ref',
     '-m',
-    `diffloom: fixup ${target.slice(0, 7)}`,
+    `gitdesk: fixup ${target.slice(0, 7)}`,
     'HEAD',
     newHead,
     oldHead,

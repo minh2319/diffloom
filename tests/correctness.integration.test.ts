@@ -39,7 +39,7 @@ describe('correctness', () => {
   };
   const subjects = () => git('log', '--format=%s').trim().split('\n');
   const newRepo = async () => {
-    const d = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), 'diffloom-correct-')));
+    const d = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), 'gitdesk-correct-')));
     dirs.push(d);
     execFileSync('git', ['init', '-q', '-b', 'main'], { cwd: d });
     for (const [k, v] of [

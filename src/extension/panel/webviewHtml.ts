@@ -41,7 +41,7 @@ export function buildWebviewHtml(
   <meta charset="UTF-8" />
   <meta http-equiv="Content-Security-Policy" content="${csp}" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DiffLoom</title>
+  <title>GitDesk</title>
   <link rel="stylesheet" href="${styleUri}" />
 </head>
 <body>
@@ -132,7 +132,7 @@ export function createHostAdapters(options: {
     },
 
     completeWithAi: async (prompt: string): Promise<string | null> => {
-      if (!vscode.workspace.getConfiguration('diffloom').get('useAiForCommitMessages', true)) {
+      if (!vscode.workspace.getConfiguration('gitdesk').get('useAiForCommitMessages', true)) {
         return null;
       }
       const api = vscode as unknown as {

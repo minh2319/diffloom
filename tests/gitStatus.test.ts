@@ -60,13 +60,13 @@ describe('isBinaryBuffer, path safety & loadFileDiff', () => {
   });
 
   it('rejects path traversal outside repo root', async () => {
-    const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'diffloom-safe-'));
+    const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'gitdesk-safe-'));
     await expect(resolveSafeRepoPath(dir, '../../etc/passwd')).rejects.toMatchObject({ code: 'PATH_TRAVERSAL' });
     await fs.rm(dir, { recursive: true, force: true });
   });
 
   it('loads diff on an unborn repo and detects binary working files', async () => {
-    const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'diffloom-unborn-'));
+    const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'gitdesk-unborn-'));
     execFileSync('git', ['init'], { cwd: dir });
     await fs.writeFile(path.join(dir, 'hello.txt'), 'first\nsecond\n');
     await fs.writeFile(path.join(dir, 'img.bin'), Buffer.from([1, 2, 0, 4]));

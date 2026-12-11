@@ -27,7 +27,7 @@ describe('gitOps integration', () => {
   let dir: string;
 
   beforeEach(async () => {
-    dir = await fs.mkdtemp(path.join(os.tmpdir(), 'diffloom-ops-'));
+    dir = await fs.mkdtemp(path.join(os.tmpdir(), 'gitdesk-ops-'));
     execFileSync('git', ['init'], { cwd: dir });
     execFileSync('git', ['config', 'user.name', 'Test User'], { cwd: dir });
     execFileSync('git', ['config', 'user.email', 'test@example.com'], { cwd: dir });
@@ -115,7 +115,7 @@ describe('gitOps integration', () => {
 
     await expect(writeWorkingFile(dir, '.', 'x', '\n')).rejects.toMatchObject({ code: 'PATH_TRAVERSAL' });
 
-    const outsideTarget = path.join(os.tmpdir(), `diffloom-outside-${Date.now()}.txt`);
+    const outsideTarget = path.join(os.tmpdir(), `gitdesk-outside-${Date.now()}.txt`);
     await fs.symlink(outsideTarget, path.join(dir, 'dangling-link.txt'));
     await expect(writeWorkingFile(dir, 'dangling-link.txt', 'pwn', '\n')).rejects.toMatchObject({
       code: 'PATH_TRAVERSAL',
@@ -163,7 +163,7 @@ describe('gitOps integration', () => {
   });
 
   it('lists, creates, switches branches and performs fetch, pull, push, and commitAndPush against bare remote', async () => {
-    const bareDir = await fs.mkdtemp(path.join(os.tmpdir(), 'diffloom-bare-'));
+    const bareDir = await fs.mkdtemp(path.join(os.tmpdir(), 'gitdesk-bare-'));
     try {
       execFileSync('git', ['init', '--bare'], { cwd: bareDir });
       await fs.writeFile(path.join(dir, 'init.txt'), 'hello\n');
@@ -179,7 +179,7 @@ describe('gitOps integration', () => {
 
       await fs.writeFile(path.join(dir, 'feat.txt'), 'feature work\n');
       await stageFiles(dir, ['feat.txt']);
-      const res = await commitAndPush(dir, 'feat: pushed via diffloom', false);
+      const res = await commitAndPush(dir, 'feat: pushed via gitdesk', false);
       expect(res.hash).toMatch(/^[0-9a-f]{7,40}$/);
 
       // Switch back to initial branch and verify fetch + pull work

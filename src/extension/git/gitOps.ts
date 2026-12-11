@@ -251,7 +251,7 @@ function applyLineEndings(content: string, previous: string, lineEnding: '\n' | 
 function unsupportedEncodingError(relPath: string): GitError {
   return new GitError(
     'UNSUPPORTED_ENCODING',
-    `${relPath} is not UTF-8. DiffLoom cannot change it without corrupting its text.`,
+    `${relPath} is not UTF-8. GitDesk cannot change it without corrupting its text.`,
   );
 }
 
@@ -489,7 +489,7 @@ export async function switchBranch(
     return done;
   }
 
-  await createStash(repoRoot, `DiffLoom: before switching to ${branch}`, true);
+  await createStash(repoRoot, `GitDesk: before switching to ${branch}`, true);
   try {
     await runGit(repoRoot, args);
   } catch (err) {

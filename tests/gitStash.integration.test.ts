@@ -23,7 +23,7 @@ afterEach(async () => {
 
 describe('gitStash integration', () => {
   it('creates, lists, inspects tracked & untracked files, diffs, applies, pops, and drops stashes', async () => {
-    const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'diffloom-stash-'));
+    const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'gitdesk-stash-'));
     tempDirs.push(dir);
     await execFileAsync('git', ['init', '-b', 'main'], { cwd: dir });
     await execFileAsync('git', ['config', 'user.name', 'Dev'], { cwd: dir });

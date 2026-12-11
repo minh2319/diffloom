@@ -27,7 +27,7 @@ describe('watchGitRepo', () => {
   let dir: string;
 
   beforeEach(async () => {
-    dir = await fs.mkdtemp(path.join(os.tmpdir(), 'diffloom-watch-'));
+    dir = await fs.mkdtemp(path.join(os.tmpdir(), 'gitdesk-watch-'));
     execFileSync('git', ['init'], { cwd: dir });
     execFileSync('git', ['config', 'user.name', 'Test User'], { cwd: dir });
     execFileSync('git', ['config', 'user.email', 'test@example.com'], { cwd: dir });

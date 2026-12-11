@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="media/icon.png" width="96" alt="DiffLoom logo">
+  <img src="media/icon.png" width="96" alt="GitDesk logo">
 </p>
 
-<h1 align="center">DiffLoom</h1>
+<h1 align="center">GitDesk</h1>
 
 <p align="center">
   <strong>A full Git workspace inside your editor, with an Undo for almost everything.</strong><br>
@@ -10,8 +10,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/minh2319/diffloom/actions/workflows/ci.yml"><img src="https://github.com/minh2319/diffloom/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
-  <a href="https://github.com/minh2319/diffloom/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-3574f0" alt="MIT license"></a>
+  <a href="https://github.com/minh2319/gitdesk/actions/workflows/ci.yml"><img src="https://github.com/minh2319/gitdesk/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
+  <a href="https://github.com/minh2319/gitdesk/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-3574f0" alt="MIT license"></a>
 </p>
 
 <p align="center">
@@ -20,13 +20,13 @@
 
 See what changed, fix it in the diff, commit only the lines you mean, and look back through history without leaving the editor.
 
-> DiffLoom is a preview release. It changes real repositories, so please read the [known limits](#known-limits) first.
+> GitDesk is a preview release. It changes real repositories, so please read the [known limits](#known-limits) first.
 
 ## Highlights
 
 ### Put a fix in the commit it belongs to
 
-Spotted a mistake from three commits ago? Select the lines and press **Add to Older Commit**. DiffLoom finds the commit that wrote that code and adds your fix to it. Your other changes stay as they are, and one click undoes it. If the fix does not fit there, nothing happens.
+Spotted a mistake from three commits ago? Select the lines and press **Add to Older Commit**. GitDesk finds the commit that wrote that code and adds your fix to it. Your other changes stay as they are, and one click undoes it. If the fix does not fit there, nothing happens.
 
 ![Selecting a line, adding it to an older commit, then undoing it](media/screenshots/older-commit.gif)
 
@@ -38,7 +38,7 @@ Select any lines and press **History** to see only the commits that changed them
 
 ### Undo Git itself
 
-DiffLoom saves your work before actions that could lose it, such as revert, reset, rebase, pull and commit. Press **Undo** right after, or open the **Recovery** tab later to take back one file or everything. These recovery points stay in your own repository for 30 days (the last 100) and are never pushed.
+GitDesk saves your work before actions that could lose it, such as revert, reset, rebase, pull and commit. Press **Undo** right after, or open the **Recovery** tab later to take back one file or everything. These recovery points stay in your own repository for 30 days (the last 100) and are never pushed.
 
 ### Resolve conflicts with a clear view
 
@@ -67,11 +67,11 @@ A branch graph with filters for text, author, path, date, and code that was adde
 
 ## Get started
 
-1. Open the Extensions view, search for **DiffLoom** and install it.
+1. Download the latest `.vsix` from [GitHub Releases](https://github.com/minh2319/gitdesk/releases/latest) and install it via **Extensions → `...` → Install from VSIX...** (or `code --install-extension gitdesk-*.vsix`). You can also search for **GitDesk** once published on the Extensions Marketplace.
 2. Open a folder that contains a Git repository.
-3. Click the DiffLoom icon in the Activity Bar and pick a file.
+3. Click the GitDesk icon in the Activity Bar and pick a file.
 
-You need Git on your computer. DiffLoom uses the same one as your editor (the `git.path` setting). For private remotes, sign in once with a credential helper or an SSH agent: DiffLoom never asks for passwords.
+You need Git on your computer. GitDesk uses the same one as your editor (the `git.path` setting). For private remotes, sign in once with a credential helper or an SSH agent: GitDesk never asks for passwords.
 
 ### Shortcuts
 
@@ -88,13 +88,13 @@ You need Git on your computer. DiffLoom uses the same one as your editor (the `g
 
 | Setting | Default | What it does |
 |---|---|---|
-| `diffloom.useAiForCommitMessages` | `true` | Lets **Suggest** use the AI model of your editor |
+| `gitdesk.useAiForCommitMessages` | `true` | Lets **Suggest** use the AI model of your editor |
 
 ## Privacy
 
-DiffLoom has no telemetry and no server. It contacts the network only through Git, when you fetch, pull or push.
+GitDesk has no telemetry and no server. It contacts the network only through Git, when you fetch, pull or push.
 
-There is one exception, and only when you press **Suggest**: if your editor offers an AI model to extensions, DiffLoom sends it the names of the changed files, up to 6,000 characters of the changes, the branch name and recent commit messages. Your editor decides where that model runs. Switch off `diffloom.useAiForCommitMessages` to work the message out on your computer instead.
+There is one exception, and only when you press **Suggest**: if your editor offers an AI model to extensions, GitDesk sends it the names of the changed files, up to 6,000 characters of the changes, the branch name and recent commit messages. Your editor decides where that model runs. Switch off `gitdesk.useAiForCommitMessages` to work the message out on your computer instead.
 
 ## Known limits
 
@@ -105,7 +105,7 @@ There is one exception, and only when you press **Suggest**: if your editor offe
 
 ## Contribute
 
-Found a problem or missing something? [Open an issue](https://github.com/minh2319/diffloom/issues). To build it yourself:
+Found a problem or missing something? [Open an issue](https://github.com/minh2319/gitdesk/issues). To build it yourself:
 
 ```bash
 npm ci

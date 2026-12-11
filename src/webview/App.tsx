@@ -119,10 +119,10 @@ export function App({ surface = 'diff' }: { surface?: WebviewSurface }) {
         </div>
       ) : repos.length === 0 ? (
         <div className="dl-center-state">
-          <h3>{error ? 'DiffLoom could not read your repositories' : 'No Git repository detected'}</h3>
+          <h3>{error ? 'GitDesk could not read your repositories' : 'No Git repository detected'}</h3>
           <p>
             {error ??
-              'Open a workspace folder containing a Git repository to inspect changes with DiffLoom.'}
+              'Open a workspace folder containing a Git repository to inspect changes with GitDesk.'}
           </p>
           <button type="button" className="dl-icon-btn primary" onClick={() => void openFolder()}>
             <FolderOpen size={14} />

@@ -15,7 +15,7 @@ export class LoadBoundary extends Component<{ children: ReactNode }, { error: Er
         <div className="dl-center-state">
           <h3>This view could not be shown</h3>
           <p>
-            If DiffLoom was just updated, reload the window to use the new version.
+            If GitDesk was just updated, reload the window to use the new version.
             <br />
             {this.state.error.message}
           </p>

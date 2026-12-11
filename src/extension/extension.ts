@@ -4,8 +4,8 @@ import * as vscode from 'vscode';
 import { findRepoRoot, useGitPath } from './git/gitRunner';
 import { getRepoStatus } from './git/gitStatus';
 import { watchGitRepo, type RepoGitWatcher } from './git/repoWatcher';
-import { DiffLoomPanel, type FocusTarget } from './panel/DiffLoomPanel';
-import { DiffLoomSidebarView } from './panel/DiffLoomSidebarView';
+import { GitDeskPanel, type FocusTarget } from './panel/GitDeskPanel';
+import { GitDeskSidebarView } from './panel/GitDeskSidebarView';
 import { createRefresher, type RefreshScope } from './panel/refresher';
 import { setPreferenceStorage } from './panel/webviewHtml';
 
@@ -24,12 +24,12 @@ export function activate(context: vscode.ExtensionContext): void {
   setPreferenceStorage(context.globalState);
   const repoWatchers = new Map<string, RepoGitWatcher>();
   let cachedPrimaryRepoRoot: string | null | undefined;
-  let sidebarView: DiffLoomSidebarView;
+  let sidebarView: GitDeskSidebarView;
 
   const statusBarItem = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left, 95);
-  statusBarItem.command = 'diffloom.open';
-  statusBarItem.tooltip = 'Open DiffLoom Git Diff';
-  statusBarItem.text = '$(git-compare) DiffLoom';
+  statusBarItem.command = 'gitdesk.open';
+  statusBarItem.tooltip = 'Open GitDesk Git Diff';
+  statusBarItem.text = '$(git-compare) GitDesk';
   statusBarItem.show();
 
   const ensureWatchingRepo = (repoRoot: string) => {
@@ -53,7 +53,7 @@ export function activate(context: vscode.ExtensionContext): void {
     }
 
     if (!cachedPrimaryRepoRoot) {
-      statusBarItem.text = '$(git-compare) DiffLoom';
+      statusBarItem.text = '$(git-compare) GitDesk';
       return;
     }
 
@@ -61,24 +61,24 @@ export function activate(context: vscode.ExtensionContext): void {
       const status = await getRepoStatus(cachedPrimaryRepoRoot);
       const count = status.files.length;
       statusBarItem.text =
-        count > 0 ? `$(git-compare) DiffLoom: ${count}` : '$(git-compare) DiffLoom';
+        count > 0 ? `$(git-compare) GitDesk: ${count}` : '$(git-compare) GitDesk';
     } catch {
-      statusBarItem.text = '$(git-compare) DiffLoom';
+      statusBarItem.text = '$(git-compare) GitDesk';
     }
   };
 
   const refresher = createRefresher((scope: RefreshScope) => {
     void updateStatusBar();
     sidebarView.notifyRefresh(scope);
-    DiffLoomPanel.currentPanel?.notifyRefresh(scope);
+    GitDeskPanel.currentPanel?.notifyRefresh(scope);
   });
 
   const revealSidebar = async () => {
-    await vscode.commands.executeCommand('workbench.view.extension.diffloom');
+    await vscode.commands.executeCommand('workbench.view.extension.gitdesk');
   };
 
   const openDiffPanel = (focusTarget?: FocusTarget) => {
-    DiffLoomPanel.createOrShow(context.extensionUri, focusTarget, {
+    GitDeskPanel.createOrShow(context.extensionUri, focusTarget, {
       onRepoDiscovered: ensureWatchingRepo,
       onGitMutated: () => refresher.request('all', true),
       onRevealSidebar: revealSidebar,
@@ -87,20 +87,20 @@ export function activate(context: vscode.ExtensionContext): void {
 
   const openGitLogPanel = (repoRoot?: string, pathFilter?: string) => {
     openDiffPanel();
-    DiffLoomPanel.currentPanel?.openTab('log', repoRoot, pathFilter);
+    GitDeskPanel.currentPanel?.openTab('log', repoRoot, pathFilter);
   };
 
   const openStashPanel = (repoRoot?: string) => {
     openDiffPanel();
-    DiffLoomPanel.currentPanel?.openTab('stash', repoRoot);
+    GitDeskPanel.currentPanel?.openTab('stash', repoRoot);
   };
 
   const openRecoveryPanel = (repoRoot?: string) => {
     openDiffPanel();
-    DiffLoomPanel.currentPanel?.openTab('recovery', repoRoot);
+    GitDeskPanel.currentPanel?.openTab('recovery', repoRoot);
   };
 
-  sidebarView = new DiffLoomSidebarView(context.extensionUri, {
+  sidebarView = new GitDeskSidebarView(context.extensionUri, {
     onRepoDiscovered: ensureWatchingRepo,
     onGitMutated: () => refresher.request('all', true),
     onOpenFileDiff: async (repoRoot, relPath) => {
@@ -118,24 +118,24 @@ export function activate(context: vscode.ExtensionContext): void {
     onRevealSidebar: revealSidebar,
   });
 
-  const openCmd = vscode.commands.registerCommand('diffloom.open', () => {
+  const openCmd = vscode.commands.registerCommand('gitdesk.open', () => {
     void revealSidebar();
     openDiffPanel();
   });
 
-  const openLogCmd = vscode.commands.registerCommand('diffloom.openGitLog', () => {
+  const openLogCmd = vscode.commands.registerCommand('gitdesk.openGitLog', () => {
     openGitLogPanel(cachedPrimaryRepoRoot ?? undefined);
   });
 
-  const openStashCmd = vscode.commands.registerCommand('diffloom.openStash', () => {
+  const openStashCmd = vscode.commands.registerCommand('gitdesk.openStash', () => {
     openStashPanel(cachedPrimaryRepoRoot ?? undefined);
   });
 
-  const openRecoveryCmd = vscode.commands.registerCommand('diffloom.openRecovery', () => {
+  const openRecoveryCmd = vscode.commands.registerCommand('gitdesk.openRecovery', () => {
     openRecoveryPanel(cachedPrimaryRepoRoot ?? undefined);
   });
 
-  const openCurrentCmd = vscode.commands.registerCommand('diffloom.openCurrentFile', async () => {
+  const openCurrentCmd = vscode.commands.registerCommand('gitdesk.openCurrentFile', async () => {
     const activeUri = vscode.window.activeTextEditor?.document.uri;
     if (!activeUri || activeUri.scheme !== 'file') {
       openDiffPanel();
@@ -158,7 +158,7 @@ export function activate(context: vscode.ExtensionContext): void {
   });
 
   const viewReg = vscode.window.registerWebviewViewProvider(
-    DiffLoomSidebarView.viewId,
+    GitDeskSidebarView.viewId,
     sidebarView,
     { webviewOptions: { retainContextWhenHidden: true } },
   );
@@ -264,5 +264,5 @@ export function activate(context: vscode.ExtensionContext): void {
 }
 
 export function deactivate(): void {
-  DiffLoomPanel.currentPanel?.dispose();
+  GitDeskPanel.currentPanel?.dispose();
 }

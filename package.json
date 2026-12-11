@@ -1,18 +1,18 @@
 {
-  "name": "diffloom",
-  "displayName": "DiffLoom",
-  "description": "Git commit window, editable side-by-side diff, 3-way merge, Git log graph, stash, changelists and undo for Git actions",
+  "name": "gitdesk",
+  "displayName": "GitDesk — Git Client, Diff, 3-Way Merge & Undo",
+  "description": "JetBrains-style Git workspace: commit window, editable side-by-side diff, 3-way merge, Git log graph, changelists, stash & Undo for Git",
   "version": "0.8.0",
-  "publisher": "diffloom",
+  "publisher": "gitdesk",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/minh2319/diffloom.git"
+    "url": "https://github.com/minh2319/gitdesk.git"
   },
   "bugs": {
-    "url": "https://github.com/minh2319/diffloom/issues"
+    "url": "https://github.com/minh2319/gitdesk/issues"
   },
-  "homepage": "https://github.com/minh2319/diffloom#readme",
+  "homepage": "https://github.com/minh2319/gitdesk#readme",
   "icon": "media/icon.png",
   "galleryBanner": {
     "color": "#1E1F22",
@@ -29,10 +29,15 @@
   ],
   "keywords": [
     "git",
+    "git client",
+    "jetbrains",
     "diff",
+    "side-by-side diff",
     "merge",
+    "3-way merge",
     "git log",
     "git graph",
+    "git undo",
     "blame",
     "stash",
     "changelist",
@@ -40,74 +45,74 @@
     "rebase"
   ],
   "activationEvents": [
-    "onCommand:diffloom.open",
-    "onCommand:diffloom.openCurrentFile",
-    "onView:diffloom.launcher"
+    "onCommand:gitdesk.open",
+    "onCommand:gitdesk.openCurrentFile",
+    "onView:gitdesk.launcher"
   ],
   "main": "./dist/extension.js",
   "contributes": {
     "viewsContainers": {
       "activitybar": [
         {
-          "id": "diffloom",
-          "title": "DiffLoom",
-          "icon": "media/diffloom-icon.svg"
+          "id": "gitdesk",
+          "title": "GitDesk",
+          "icon": "media/gitdesk-icon.svg"
         }
       ]
     },
     "views": {
-      "diffloom": [
+      "gitdesk": [
         {
           "type": "webview",
-          "id": "diffloom.launcher",
+          "id": "gitdesk.launcher",
           "name": "Commit"
         }
       ]
     },
     "commands": [
       {
-        "command": "diffloom.open",
+        "command": "gitdesk.open",
         "title": "Open Git Diff",
-        "category": "DiffLoom",
+        "category": "GitDesk",
         "icon": "$(diff)"
       },
       {
-        "command": "diffloom.openCurrentFile",
-        "title": "Open Current File in DiffLoom",
-        "category": "DiffLoom",
+        "command": "gitdesk.openCurrentFile",
+        "title": "Open Current File in GitDesk",
+        "category": "GitDesk",
         "icon": "$(git-compare)"
       },
       {
-        "command": "diffloom.openGitLog",
+        "command": "gitdesk.openGitLog",
         "title": "Open Git Log & Branch Graph",
-        "category": "DiffLoom",
+        "category": "GitDesk",
         "icon": "$(git-commit)"
       },
       {
-        "command": "diffloom.openStash",
+        "command": "gitdesk.openStash",
         "title": "Open Stash / Shelf Manager",
-        "category": "DiffLoom",
+        "category": "GitDesk",
         "icon": "$(archive)"
       },
       {
-        "command": "diffloom.openRecovery",
+        "command": "gitdesk.openRecovery",
         "title": "Open Recovery (Undo Git Actions)",
-        "category": "DiffLoom",
+        "category": "GitDesk",
         "icon": "$(history)"
       }
     ],
     "menus": {
       "editor/title": [
         {
-          "command": "diffloom.openCurrentFile",
+          "command": "gitdesk.openCurrentFile",
           "group": "navigation@90"
         }
       ]
     },
     "configuration": {
-      "title": "DiffLoom",
+      "title": "GitDesk",
       "properties": {
-        "diffloom.useAiForCommitMessages": {
+        "gitdesk.useAiForCommitMessages": {
           "type": "boolean",
           "default": true,
           "scope": "application",
@@ -123,7 +128,7 @@
     "vscode:prepublish": "npm run build",
     "typecheck": "tsc --noEmit && tsc -p tsconfig.webview.json --noEmit",
     "test": "vitest run",
-    "package": "vsce package --no-dependencies && cp diffloom-\"$npm_package_version\".vsix \"$HOME/Downloads/\""
+    "package": "vsce package --no-dependencies && cp gitdesk-\"$npm_package_version\".vsix \"$HOME/Downloads/\""
   },
   "dependencies": {
     "@codemirror/commands": "^6.7.1",

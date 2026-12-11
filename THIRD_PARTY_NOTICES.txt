@@ -1,4 +1,4 @@
-DiffLoom includes the following software and fonts.
+GitDesk includes the following software and fonts.
 
 ========================================================================
 @codemirror/autocomplete 6.20.4 (MIT)

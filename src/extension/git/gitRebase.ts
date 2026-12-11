@@ -93,7 +93,7 @@ async function runGitWithEnv(
 // only when told to.
 const NODE_COMMAND = `ELECTRON_RUN_AS_NODE=1 ${JSON.stringify(process.execPath)}`;
 
-const MESSAGES_FILE = 'diffloom-messages.json';
+const MESSAGES_FILE = 'gitdesk-messages.json';
 
 // Runs as git's commit message editor. Git records the step it is on in rebase-merge/done, so the
 // new message goes to exactly the commit it was written for; every other message stays as git
@@ -122,7 +122,7 @@ export async function runRebaseStep(
   args: string[],
   extraEnv: Record<string, string> = {},
 ): Promise<{ exitCode: number; stdout: string; stderr: string }> {
-  const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'diffloom-editor-'));
+  const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'gitdesk-editor-'));
   try {
     const editorPath = path.join(tmpDir, 'msg-editor.cjs');
     await fs.writeFile(editorPath, MESSAGE_EDITOR_SCRIPT, 'utf8');
@@ -162,7 +162,7 @@ export async function runInteractiveRebase(
       .map((i) => [i.hash, i.newMessage!.trim()]),
   );
 
-  const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'diffloom-rebase-'));
+  const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'gitdesk-rebase-'));
   try {
     const todoPayloadPath = path.join(tmpDir, 'todo.txt');
     const seqEditorPath = path.join(tmpDir, 'seq-editor.cjs');

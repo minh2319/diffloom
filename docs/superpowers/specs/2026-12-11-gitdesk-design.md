@@ -1,4 +1,4 @@
-# DiffLoom — JetBrains-Style Git Diff & Commit Extension Design Spec
+# GitDesk — JetBrains-Style Git Diff & Commit Extension Design Spec
 
 **Date:** 2026-12-11
 **Status:** Draft for User Review
@@ -10,7 +10,7 @@
 ## 1. Purpose & Success Criteria
 
 ### Intent
-Build an open-source, lightweight VS Code / Antigravity IDE extension (**DiffLoom**) that brings the signature **JetBrains (WebStorm / PhpStorm)** Git status, Commit Tool Window, and Side-by-Side Diff Viewer directly inside VS Code-based IDEs.
+Build an open-source, lightweight VS Code / Antigravity IDE extension (**GitDesk**) that brings the signature **JetBrains (WebStorm / PhpStorm)** Git status, Commit Tool Window, and Side-by-Side Diff Viewer directly inside VS Code-based IDEs.
 
 ### Success Criteria
 - Installs cleanly via `.vsix` in **Antigravity IDE**, **VS Code**, **Cursor**, and **Windsurf** on macOS, Windows, and Linux with zero native toolchain dependencies.
@@ -26,7 +26,7 @@ Build an open-source, lightweight VS Code / Antigravity IDE extension (**DiffLoo
 
 | Scope | Milestone 1 (MVP — First Implementation) | Milestone 2 (Follow-up) |
 |---|---|---|
-| **IDE Integration** | Activity Bar sidebar launcher / command (`DiffLoom: Open`), Editor title button for current file, singleton Webview panel (`retainContextWhenHidden: true`), "Open in Editor" at line, `.vsix` packaging | File system watcher auto-refresh (`vscode.workspace.createFileSystemWatcher` + `.git/HEAD` & `.git/index`), status bar changed-files counter |
+| **IDE Integration** | Activity Bar sidebar launcher / command (`GitDesk: Open`), Editor title button for current file, singleton Webview panel (`retainContextWhenHidden: true`), "Open in Editor" at line, `.vsix` packaging | File system watcher auto-refresh (`vscode.workspace.createFileSystemWatcher` + `.git/HEAD` & `.git/index`), status bar changed-files counter |
 | **Status & Commit** | Unified `Changes` + `Unversioned Files` tree/flat toggle, filter input, tri-state checkboxes (stage/unstage file & directory), Commit & Amend (`Cmd+Enter`) | Per-hunk stage/unstage checkbox synced with file tri-state |
 | **Diff Viewer** | Side-by-Side Dual CodeMirror 6, real-time SVG Bezier connector bridge, line + word-level intra-line diff, syntax highlighting, anchor-synced scrolling, inline hunk revert (`>>`), live editing on right pane (`Cmd+S`), `F7`/`Shift+F7` navigation, Ignore Whitespace selector, Side-by-Side / Unified toggle | Collapsible unchanged regions (expand chunk / expand all), overview scrollbar markers |
 | **Branch & Remote** | Current branch pill with `↑ahead ↓behind` indicators, Refresh | Switch / Create Branch popover, Fetch / Pull / Push + Commit and Push |
@@ -55,7 +55,7 @@ Build an open-source, lightweight VS Code / Antigravity IDE extension (**DiffLoo
 ┌──────────────────────────────────▼───────────────────────────────────┐
 │          Extension Host — Node.js + TypeScript (src/extension/)      │
 │  ┌─────────────────┐  ┌──────────────────┐  ┌─────────────────────┐  │
-│  │ DiffLoomPanel   │  │ git/             │  │ shared/             │  │
+│  │ GitDeskPanel   │  │ git/             │  │ shared/             │  │
 │  │ - WebviewPanel  │  │ - gitRunner.ts   │  │ - protocol.ts       │  │
 │  │ - Strict CSP    │  │ - gitStatus.ts   │  │ - diffEngine.ts     │  │
 │  │ - OpenInEditor  │  │ - gitOps.ts      │  │   (Pure TS, shared) │  │
@@ -66,7 +66,7 @@ Build an open-source, lightweight VS Code / Antigravity IDE extension (**DiffLoo
 ### Build & Packaging Pipeline
 - **Extension Host (`src/extension/extension.ts`):** Bundled to `dist/extension.js` (CommonJS, target Node 18+) using `esbuild` for instant cold-start.
 - **Webview (`src/webview/main.tsx`):** Bundled to `dist/webview/` using `vite` with predictable asset filenames loaded via `webview.asWebviewUri()`.
-- **VSIX Package:** Built via `@vscode/vsce package` producing `diffloom-<version>.vsix` ready for Antigravity IDE / VS Code / Cursor installation.
+- **VSIX Package:** Built via `@vscode/vsce package` producing `gitdesk-<version>.vsix` ready for Antigravity IDE / VS Code / Cursor installation.
 
 ---
 
@@ -143,10 +143,10 @@ Core DTOs:
    - Normalizes `\r\n` to `\n` for diffing while recording original `lineEnding` for lossless saves.
    - Computes line diff using `diff` (`diffArrays` on normalized comparison keys for `none | trim | all` whitespace modes, preserving original text), collapses adjacent remove+add blocks into `modify` hunks, and runs word-level diff (`diffWordsWithSpace`) per `modify` hunk (when each side <= 40 lines) to emit exact per-line UTF-16 `InlineSpan[]`.
 
-5. **`panel/DiffLoomPanel.ts` & `extension.ts`**
+5. **`panel/GitDeskPanel.ts` & `extension.ts`**
    - Registers:
-     - Activity Bar container + quick-launch welcome/sidebar view (or one-click open button) + command `diffloom.open` ("DiffLoom: Open JetBrains-Style Git Diff").
-     - Editor title action `diffloom.openCurrentFile` ("Open in DiffLoom") that focuses the active file immediately.
+     - Activity Bar container + quick-launch welcome/sidebar view (or one-click open button) + command `gitdesk.open` ("GitDesk: Open JetBrains-Style Git Diff").
+     - Editor title action `gitdesk.openCurrentFile` ("Open in GitDesk") that focuses the active file immediately.
    - Strict Webview CSP (`default-src 'none'; img-src ${cspSource} data:; style-src ${cspSource} 'unsafe-inline'; script-src 'nonce-...'`).
    - `openInEditor(repoRoot, relPath, line)` opens the file in the host IDE (`vscode.window.showTextDocument`) and reveals the exact line.
 
@@ -200,6 +200,6 @@ Core DTOs:
 5. **`diffGeometry.test.ts`:** Cubic Bezier SVG path generation, viewport culling, and piecewise-linear anchor scroll mapping.
 
 ### Manual Verification (Antigravity IDE / VS Code)
-- Build `dist/` and package `diffloom-0.1.0.vsix` via `@vscode/vsce package`.
+- Build `dist/` and package `gitdesk-0.1.0.vsix` via `@vscode/vsce package`.
 - Install `.vsix` in Antigravity IDE (`Extensions → ... → Install from VSIX...`) and open a real Git repository containing modified, added, deleted, renamed, untracked, and binary files.
 - Verify: 60fps synchronized scrolling with Bezier ribbons locked to lines, word-level highlights, inline hunk revert (`>>`) + `Cmd+Z` undo, live right-pane edit + `Cmd+S` save, Open in Editor jump, tri-state tree checkboxes matching `git status`, and real Commit / Amend.

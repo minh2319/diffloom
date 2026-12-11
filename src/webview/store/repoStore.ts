@@ -232,7 +232,7 @@ function makeToast(kind: ToastMessage['kind'], text: string, detail?: string): T
       if (id) {
         toast.undo = { repoRoot, id };
       } else {
-        toast.detail = 'DiffLoom could not store a recovery point, so there is no Undo for this.';
+        toast.detail = 'GitDesk could not store a recovery point, so there is no Undo for this.';
       }
     }
   }

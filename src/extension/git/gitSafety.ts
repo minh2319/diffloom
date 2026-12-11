@@ -16,10 +16,10 @@ import { parseNameStatusZ } from './gitLog';
 
 /**
  * Safety net: before an action that can lose work, the whole state (branch position, staged content,
- * working tree including untracked files) is stored as a commit under refs/diffloom/snapshots.
+ * working tree including untracked files) is stored as a commit under refs/gitdesk/snapshots.
  * Nothing the user sees in git changes: the index, stash list and branches are left alone.
  */
-const REF_PREFIX = 'refs/diffloom/snapshots/';
+const REF_PREFIX = 'refs/gitdesk/snapshots/';
 const SNAPSHOT_ID_RE = /^\d{13}-[0-9a-f]{4}$/;
 const MAX_SNAPSHOTS = 100;
 const MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000;
@@ -54,10 +54,10 @@ interface SnapshotPlan {
 }
 
 const IDENTITY = {
-  GIT_AUTHOR_NAME: 'DiffLoom',
-  GIT_AUTHOR_EMAIL: 'diffloom@localhost',
-  GIT_COMMITTER_NAME: 'DiffLoom',
-  GIT_COMMITTER_EMAIL: 'diffloom@localhost',
+  GIT_AUTHOR_NAME: 'GitDesk',
+  GIT_AUTHOR_EMAIL: 'gitdesk@localhost',
+  GIT_COMMITTER_NAME: 'GitDesk',
+  GIT_COMMITTER_EMAIL: 'gitdesk@localhost',
 };
 
 async function gitLine(repoRoot: string, args: string[]): Promise<string | null> {
@@ -66,7 +66,7 @@ async function gitLine(repoRoot: string, args: string[]): Promise<string | null>
 }
 
 async function withTempIndex<T>(run: (env: Record<string, string>, file: string) => Promise<T>): Promise<T> {
-  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'diffloom-index-'));
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'gitdesk-index-'));
   try {
     const file = path.join(dir, 'index');
     return await run({ GIT_INDEX_FILE: file }, file);
@@ -338,7 +338,7 @@ async function restoreEverything(repoRoot: string, id: string, meta: SnapshotMet
   await runGit(repoRoot, ['update-index', '-q', '--refresh'], { allowExitCodes: [0, 1] });
   await runGit(repoRoot, ['read-tree', '-u', '--reset', snapshotRef(id)]);
 
-  const reason = `diffloom: restore before "${meta.label}"`;
+  const reason = `gitdesk: restore before "${meta.label}"`;
   if (meta.branch) {
     await runGit(repoRoot, ['update-ref', '-m', reason, `refs/heads/${meta.branch}`, meta.head]);
     await runGit(repoRoot, ['symbolic-ref', '-m', reason, 'HEAD', `refs/heads/${meta.branch}`]);

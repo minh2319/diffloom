@@ -17,9 +17,9 @@ export interface DiffPanelCallbacks {
   onRevealSidebar?: () => Promise<void>;
 }
 
-export class DiffLoomPanel {
-  public static currentPanel: DiffLoomPanel | undefined;
-  private static readonly viewType = 'diffloom.panel';
+export class GitDeskPanel {
+  public static currentPanel: GitDeskPanel | undefined;
+  private static readonly viewType = 'gitdesk.panel';
 
   private readonly panel: vscode.WebviewPanel;
   private readonly extensionUri: vscode.Uri;
@@ -107,7 +107,7 @@ export class DiffLoomPanel {
           onRevealSidebar:
             this.callbacks.onRevealSidebar ??
             (async () => {
-              await vscode.commands.executeCommand('workbench.view.extension.diffloom');
+              await vscode.commands.executeCommand('workbench.view.extension.gitdesk');
             }),
         });
 
@@ -131,17 +131,17 @@ export class DiffLoomPanel {
   ): void {
     const column = vscode.window.activeTextEditor?.viewColumn ?? vscode.ViewColumn.One;
 
-    if (DiffLoomPanel.currentPanel) {
-      DiffLoomPanel.currentPanel.panel.reveal(column);
+    if (GitDeskPanel.currentPanel) {
+      GitDeskPanel.currentPanel.panel.reveal(column);
       if (focusTarget) {
-        DiffLoomPanel.currentPanel.focusFile(focusTarget);
+        GitDeskPanel.currentPanel.focusFile(focusTarget);
       }
       return;
     }
 
     const panel = vscode.window.createWebviewPanel(
-      DiffLoomPanel.viewType,
-      'DiffLoom — Git Diff',
+      GitDeskPanel.viewType,
+      'GitDesk — Git Diff',
       column,
       {
         enableScripts: true,
@@ -154,7 +154,7 @@ export class DiffLoomPanel {
       light: vscode.Uri.joinPath(extensionUri, 'media', 'tab-light.svg'),
       dark: vscode.Uri.joinPath(extensionUri, 'media', 'tab-dark.svg'),
     };
-    DiffLoomPanel.currentPanel = new DiffLoomPanel(panel, extensionUri, focusTarget, callbacks);
+    GitDeskPanel.currentPanel = new GitDeskPanel(panel, extensionUri, focusTarget, callbacks);
   }
 
   public focusFile(target: FocusTarget): void {
@@ -191,7 +191,7 @@ export class DiffLoomPanel {
   }
 
   public dispose(): void {
-    DiffLoomPanel.currentPanel = undefined;
+    GitDeskPanel.currentPanel = undefined;
     this.panel.dispose();
     while (this.disposables.length > 0) {
       this.disposables.pop()?.dispose();

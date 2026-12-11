@@ -28,7 +28,7 @@ describe('gitRebase interactive rebase', () => {
   });
 
   it('reorders, rewords, fixups, and drops commits cleanly in a real repo', async () => {
-    const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'diffloom-rebase-'));
+    const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'gitdesk-rebase-'));
     tempDirs.push(dir);
     await execFileAsync('git', ['init', '-b', 'main'], { cwd: dir });
     await execFileAsync('git', ['config', 'user.name', 'Dev'], { cwd: dir });

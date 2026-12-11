@@ -18,7 +18,7 @@ export class TestRepo {
   private constructor(readonly dir: string) {}
 
   static async create(...initArgs: string[]): Promise<TestRepo> {
-    const dir = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), 'diffloom-feat-')));
+    const dir = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), 'gitdesk-feat-')));
     TestRepo.created.push(dir);
     const repo = new TestRepo(dir);
     repo.git('init', '-q', '-b', 'main', ...initArgs);
@@ -27,7 +27,7 @@ export class TestRepo {
   }
 
   static async cloneOf(origin: TestRepo): Promise<TestRepo> {
-    const dir = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), 'diffloom-clone-')));
+    const dir = await fs.realpath(await fs.mkdtemp(path.join(os.tmpdir(), 'gitdesk-clone-')));
     TestRepo.created.push(dir);
     execFileSync('git', ['clone', '-q', origin.dir, dir], { stdio: 'pipe' });
     const repo = new TestRepo(dir);

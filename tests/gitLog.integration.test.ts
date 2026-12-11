@@ -40,7 +40,7 @@ describe('parseDecorateFullRefs', () => {
 
 describe('gitLog integration', () => {
   it('supports paginated log, filters, commit detail, commit diff, compare-with-local, cherry-pick, revert, branch, and reset', async () => {
-    const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'diffloom-log-'));
+    const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'gitdesk-log-'));
     tempDirs.push(dir);
     await execFileAsync('git', ['init', '-b', 'main'], { cwd: dir });
     await execFileAsync('git', ['config', 'user.name', 'Alice'], { cwd: dir });

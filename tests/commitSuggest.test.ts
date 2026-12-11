@@ -15,7 +15,7 @@ const execFileAsync = promisify(execFile);
 const tempDirs: string[] = [];
 
 async function initTempRepo(): Promise<string> {
-  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'diffloom-suggest-'));
+  const dir = await fs.mkdtemp(path.join(os.tmpdir(), 'gitdesk-suggest-'));
   tempDirs.push(dir);
   await execFileAsync('git', ['init', '-b', 'main'], { cwd: dir });
   await execFileAsync('git', ['config', 'user.name', 'Test User'], { cwd: dir });

@@ -103,7 +103,7 @@ export function RecoveryWorkspace() {
         <div className="dl-stash-create-box">
           <span style={{ fontSize: 12, fontWeight: 600 }}>Recovery</span>
           <span style={{ fontSize: 11.5, color: 'var(--jb-text-muted)', lineHeight: 1.45 }}>
-            DiffLoom saves your work before every action that could lose it. Kept for 30 days, on this
+            GitDesk saves your work before every action that could lose it. Kept for 30 days, on this
             computer only.
           </span>
           <div style={{ display: 'flex', gap: 5 }}>

@@ -53,7 +53,7 @@ describe('AI commit messages', () => {
     vscodeStub.lm.selectChatModels = async () => [{ sendRequest: send }];
     const { completeWithAi } = createHostAdapters({} as Parameters<typeof createHostAdapters>[0]);
     expect(await completeWithAi!('diff')).toBe('feat: x');
-    vscodeStub.settings['diffloom.useAiForCommitMessages'] = false;
+    vscodeStub.settings['gitdesk.useAiForCommitMessages'] = false;
     expect(await completeWithAi!('diff')).toBeNull();
     expect(send).toHaveBeenCalledTimes(1);
   });

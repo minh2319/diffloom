@@ -29,7 +29,7 @@ describe('data safety', () => {
   };
 
   beforeEach(async () => {
-    dir = await fs.mkdtemp(path.join(os.tmpdir(), 'diffloom-safety-'));
+    dir = await fs.mkdtemp(path.join(os.tmpdir(), 'gitdesk-safety-'));
     git('init', '-q', '-b', 'main');
     git('config', 'user.name', 'Test User');
     git('config', 'user.email', 'test@example.com');
@@ -66,7 +66,7 @@ describe('data safety', () => {
     });
 
     it('still refuses to delete through a symlinked directory that leaves the repo', async () => {
-      const outside = await fs.mkdtemp(path.join(os.tmpdir(), 'diffloom-outside-'));
+      const outside = await fs.mkdtemp(path.join(os.tmpdir(), 'gitdesk-outside-'));
       try {
         await fs.writeFile(path.join(outside, 'secret.txt'), 'x');
         await fs.symlink(outside, path.join(dir, 'out'));

@@ -14,8 +14,8 @@ export interface SidebarViewCallbacks {
   onRevealSidebar: () => Promise<void>;
 }
 
-export class DiffLoomSidebarView implements vscode.WebviewViewProvider {
-  public static readonly viewId = 'diffloom.launcher';
+export class GitDeskSidebarView implements vscode.WebviewViewProvider {
+  public static readonly viewId = 'gitdesk.launcher';
   private view: vscode.WebviewView | undefined;
   private webviewReady = false;
 

@@ -1,4 +1,4 @@
-# DiffLoom — Progress & Architecture Handoff
+# GitDesk — Progress & Architecture Handoff
 
 > **Current Version:** `0.8.0` (`main` branch)  
 > **Target:** JetBrains WebStorm / IntelliJ IDEA–grade Git suite natively inside **Antigravity IDE**, **VS Code**, **Cursor**, and **Windsurf** (~544 KB `.vsix`, zero JVM overhead, zero `.idea` clutter).  
@@ -48,8 +48,8 @@ src/
 │   │   ├── commitSuggest.ts       # 2-tier commit message generator (vscode.lm + local heuristic)
 │   │   └── repoWatcher.ts         # Native fs.watch on .git/HEAD, .git/index, refs
 │   └── panel/
-│       ├── DiffLoomPanel.ts       # Main editor WebviewPanel (Diff / Merge / Git Log / Stash)
-│       ├── DiffLoomSidebarView.ts # Activity Bar WebviewViewProvider (Commit sidebar)
+│       ├── GitDeskPanel.ts       # Main editor WebviewPanel (Diff / Merge / Git Log / Stash)
+│       ├── GitDeskSidebarView.ts # Activity Bar WebviewViewProvider (Commit sidebar)
 │       ├── rpcDispatcher.ts       # Central RPC router & GitError serialization
 │       └── webviewHtml.ts         # CSP-hardened HTML shell, vscode.lm adapter
 │
@@ -96,7 +96,7 @@ src/
 3. **Webview Font & Asset Paths:** `vite.config.ts` MUST keep `base: './'` so CSS `url(./jetbrains-mono-*.woff2)` resolves inside VS Code webview CSP. Never import `.woff` files in `fonts.css` (keep `.woff2` only).
 4. **Live Dark/Light CodeMirror Theming:** `jetbrainsEditorTheme` and `jetbrainsHighlightStyle` in `src/webview/components/diff/cmExtensions.ts` use CSS custom properties (`var(--jb-*)`) so theme switches update all mounted CodeMirror instances instantaneously without remounting.
 5. **Dual Surface Architecture:** Both Sidebar (`data-surface="sidebar"`) and Main Panel (`data-surface="diff"`) load the same Vite bundle and coordinate through host events (`focusFile`, `openTab`, `refreshRequested`). Sidebar skips `loadFileDiff` to stay fast.
-6. **Packaging Output:** `npm run package` runs `vsce package --no-dependencies` and automatically copies `diffloom-<version>.vsix` to `~/Downloads/`.
+6. **Packaging Output:** `npm run package` runs `vsce package --no-dependencies` and automatically copies `gitdesk-<version>.vsix` to `~/Downloads/`.
 
 ---
 

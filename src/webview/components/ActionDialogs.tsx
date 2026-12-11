@@ -456,7 +456,7 @@ export function ActionDialogs() {
           }
         >
           <p>
-            DiffLoom can set them aside, switch to <code>{dialog.branch}</code> and put them back. If they
+            GitDesk can set them aside, switch to <code>{dialog.branch}</code> and put them back. If they
             do not fit, you get a conflict to resolve and nothing is lost.
           </p>
         </Modal>

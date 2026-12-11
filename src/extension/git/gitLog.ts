@@ -153,7 +153,7 @@ async function getLineHistory(
 }
 
 /** Everything except refs that are not part of the project's history */
-const ALL_REFS = ['--exclude=refs/stash', '--exclude=refs/diffloom/*', '--all'];
+const ALL_REFS = ['--exclude=refs/stash', '--exclude=refs/gitdesk/*', '--all'];
 
 async function isFileInHead(repoRoot: string, relPath: string): Promise<boolean> {
   const res = await runGit(repoRoot, ['cat-file', '-t', `HEAD:${relPath}`], {
