@@ -1,0 +1,166 @@
+{
+  "name": "diffloom",
+  "displayName": "DiffLoom",
+  "description": "Git commit window, editable side-by-side diff, 3-way merge, Git log graph, stash, changelists and undo for Git actions",
+  "version": "0.8.0",
+  "publisher": "diffloom",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/minh2319/diffloom.git"
+  },
+  "bugs": {
+    "url": "https://github.com/minh2319/diffloom/issues"
+  },
+  "homepage": "https://github.com/minh2319/diffloom#readme",
+  "icon": "media/icon.png",
+  "galleryBanner": {
+    "color": "#1E1F22",
+    "theme": "dark"
+  },
+  "preview": true,
+  "qna": false,
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "SCM Providers",
+    "Visualization"
+  ],
+  "keywords": [
+    "git",
+    "diff",
+    "merge",
+    "git log",
+    "git graph",
+    "blame",
+    "stash",
+    "changelist",
+    "commit",
+    "rebase"
+  ],
+  "activationEvents": [
+    "onCommand:diffloom.open",
+    "onCommand:diffloom.openCurrentFile",
+    "onView:diffloom.launcher"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "diffloom",
+          "title": "DiffLoom",
+          "icon": "media/diffloom-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "diffloom": [
+        {
+          "type": "webview",
+          "id": "diffloom.launcher",
+          "name": "Commit"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "diffloom.open",
+        "title": "Open Git Diff",
+        "category": "DiffLoom",
+        "icon": "$(diff)"
+      },
+      {
+        "command": "diffloom.openCurrentFile",
+        "title": "Open Current File in DiffLoom",
+        "category": "DiffLoom",
+        "icon": "$(git-compare)"
+      },
+      {
+        "command": "diffloom.openGitLog",
+        "title": "Open Git Log & Branch Graph",
+        "category": "DiffLoom",
+        "icon": "$(git-commit)"
+      },
+      {
+        "command": "diffloom.openStash",
+        "title": "Open Stash / Shelf Manager",
+        "category": "DiffLoom",
+        "icon": "$(archive)"
+      },
+      {
+        "command": "diffloom.openRecovery",
+        "title": "Open Recovery (Undo Git Actions)",
+        "category": "DiffLoom",
+        "icon": "$(history)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "diffloom.openCurrentFile",
+          "group": "navigation@90"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "DiffLoom",
+      "properties": {
+        "diffloom.useAiForCommitMessages": {
+          "type": "boolean",
+          "default": true,
+          "scope": "application",
+          "markdownDescription": "When you press **Suggest** in the commit panel, send an excerpt of the changes to the AI model of your editor. When off, or when the editor offers no model, the message is worked out on your computer."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build:ext": "node esbuild.config.mjs",
+    "build:webview": "vite build",
+    "build": "npm run build:ext && npm run build:webview",
+    "vscode:prepublish": "npm run build",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.webview.json --noEmit",
+    "test": "vitest run",
+    "package": "vsce package --no-dependencies && cp diffloom-\"$npm_package_version\".vsix \"$HOME/Downloads/\""
+  },
+  "dependencies": {
+    "@codemirror/commands": "^6.7.1",
+    "@codemirror/lang-css": "^6.3.1",
+    "@codemirror/lang-html": "^6.4.9",
+    "@codemirror/lang-javascript": "^6.2.2",
+    "@codemirror/lang-json": "^6.0.1",
+    "@codemirror/lang-markdown": "^6.3.1",
+    "@codemirror/lang-php": "^6.0.1",
+    "@codemirror/lang-python": "^6.1.6",
+    "@codemirror/lang-rust": "^6.0.1",
+    "@codemirror/lang-sql": "^6.8.0",
+    "@codemirror/lang-xml": "^6.1.0",
+    "@codemirror/lang-yaml": "^6.1.1",
+    "@codemirror/language": "^6.10.6",
+    "@codemirror/search": "^6.5.8",
+    "@codemirror/state": "^6.5.0",
+    "@codemirror/view": "^6.35.3",
+    "@lezer/highlight": "^1.2.1",
+    "diff": "^7.0.0",
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "zustand": "^5.0.2"
+  },
+  "devDependencies": {
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@types/diff": "^7.0.0",
+    "@types/node": "^22.10.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@types/vscode": "^1.85.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "@vscode/vsce": "^3.2.1",
+    "esbuild": "^0.24.2",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.3",
+    "vitest": "^2.1.8"
+  }
+}

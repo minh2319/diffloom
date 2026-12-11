@@ -1,0 +1,16 @@
+node_modules/**
+src/**
+tests/**
+docs/**
+.superpowers/**
+*.vsix
+.gitignore
+tsconfig*.json
+vitest.config.ts
+esbuild.config.mjs
+vite.config.ts
+**/*.map
+PROGRESS.md
+.github/**
+.vscode/**
+media/screenshots/**
