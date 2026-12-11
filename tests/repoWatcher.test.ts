@@ -34,7 +34,7 @@ describe('watchGitRepo', () => {
   });
 
   afterEach(async () => {
-    await fs.rm(dir, { recursive: true, force: true });
+    await fs.rm(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
   });
 
   it('fires callback on git stage/commit and stops cleanly after dispose()', async () => {

@@ -11,8 +11,9 @@ import {
 } from '../src/extension/git/gitOps';
 import { loadCompareWithBranchDiff, loadCompareWithLocalDiff } from '../src/extension/git/gitLog';
 import { loadFileDiff, loadMergeConflict } from '../src/extension/git/gitStatus';
-import { resetRepoStoreForTest, useRepoStore } from '../src/webview/store/repoStore';
-import { openRealStore } from './helpers/realStore';
+import { useRepoStore } from '../src/webview/store/repoStore';
+import { closeRealStore, openRealStore } from './helpers/realStore';
+import { removeTempDir } from './helpers/testRepo';
 
 // "日本" in Shift-JIS followed by ASCII lines: not valid UTF-8
 const SJIS_HEAD = Buffer.from([0x93, 0xfa, 0x96, 0x7b, 0x0a]);
@@ -36,7 +37,8 @@ describe('data safety', () => {
   });
 
   afterEach(async () => {
-    await fs.rm(dir, { recursive: true, force: true });
+    await closeRealStore();
+    await removeTempDir(dir);
   });
 
   describe('symlinks', () => {
@@ -154,7 +156,7 @@ describe('data safety', () => {
     const store = () => useRepoStore.getState();
     const openStore = () => openRealStore(dir);
 
-    afterEach(() => resetRepoStoreForTest());
+    afterEach(() => closeRealStore());
 
     it('reverts a renamed file back to its original path', async () => {
       await write('old.txt', '1\n2\n3\n');

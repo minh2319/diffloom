@@ -18,8 +18,9 @@ import { getRebasePlan, runInteractiveRebase } from '../src/extension/git/gitReb
 import { getRepoStatus, loadFileDiff } from '../src/extension/git/gitStatus';
 import { requestTimeoutMs } from '../src/shared/protocol';
 import { loadMergeProgress, saveMergeProgress } from '../src/webview/lib/mergeProgress';
-import { resetRepoStoreForTest, useRepoStore } from '../src/webview/store/repoStore';
-import { emitHostEvent, openRealStore, waitFor } from './helpers/realStore';
+import { useRepoStore } from '../src/webview/store/repoStore';
+import { closeRealStore, emitHostEvent, openRealStore, waitFor } from './helpers/realStore';
+import { removeTempDir } from './helpers/testRepo';
 
 describe('correctness', () => {
   const dirs: string[] = [];
@@ -55,8 +56,8 @@ describe('correctness', () => {
     dir = await newRepo();
   });
   afterEach(async () => {
-    resetRepoStoreForTest();
-    await Promise.all(dirs.splice(0).map((d) => fs.rm(d, { recursive: true, force: true })));
+    await closeRealStore();
+    await Promise.all(dirs.splice(0).map(removeTempDir));
   });
 
   describe('staging', () => {

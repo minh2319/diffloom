@@ -4,6 +4,11 @@ import os from 'node:os';
 import path from 'node:path';
 import { dispatchRpcRequest, type RpcHostAdapters } from '../../src/extension/panel/rpcDispatcher';
 import type { RpcResponseEnvelope, WebviewRequest } from '../../src/shared/protocol';
+import { closeRealStore } from './realStore';
+
+export function removeTempDir(dir: string): Promise<void> {
+  return fs.rm(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
+}
 
 type WithoutRoot<T> = T extends { repoRoot: string } ? Omit<T, 'repoRoot'> : never;
 
@@ -31,9 +36,8 @@ export class TestRepo {
   }
 
   static async cleanup(): Promise<void> {
-    await Promise.all(
-      TestRepo.created.splice(0).map((d) => fs.rm(d, { recursive: true, force: true })),
-    );
+    await closeRealStore();
+    await Promise.all(TestRepo.created.splice(0).map(removeTempDir));
   }
 
   private configure(): void {

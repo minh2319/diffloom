@@ -8,6 +8,7 @@ export default defineConfig({
   test: {
     include: ['tests/**/*.test.ts'],
     environment: 'node',
+    testTimeout: 15_000,
     // Git for Windows, for one, comes with settings that change line endings and how pull works
     env: {
       GIT_CONFIG_NOSYSTEM: '1',

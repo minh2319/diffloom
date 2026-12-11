@@ -8,6 +8,9 @@ let listeners: MessageListener[] = [];
 let repoRoots: string[] = [];
 let preferences: Preferences = {};
 let changelists: Record<string, Changelist[]> = {};
+let active = false;
+let closing = false;
+const inFlightRpcs = new Set<Promise<unknown>>();
 
 /** Starts with no stored changelists and returns them by repository. */
 export function useSavedChangelists(): Record<string, Changelist[]> {
@@ -34,7 +37,7 @@ function installFakeWebviewHost(): void {
     clearTimeout,
     acquireVsCodeApi: () => ({
       postMessage: (message: RpcRequestEnvelope | { type: string }) => {
-        if ('request' in message) {
+        if ('request' in message && !closing) {
           const adapters = {
             listRepos: async () => repoRoots.map((r) => ({ repoRoot: r, repoName: r })),
             loadPreferences: () => ({ ...preferences }),
@@ -44,15 +47,43 @@ function installFakeWebviewHost(): void {
             },
             savePreferences: async (changed: Preferences) => void Object.assign(preferences, changed),
           } as unknown as RpcHostAdapters;
-          void dispatchRpcRequest(message, adapters).then(deliver);
+          const task = dispatchRpcRequest(message, adapters)
+            .then((response) => {
+              if (!closing) {
+                deliver(response);
+              }
+            })
+            .finally(() => {
+              inFlightRpcs.delete(task);
+            });
+          inFlightRpcs.add(task);
         }
       },
     }),
   };
 }
 
+/** Stops delivering events, resets the store, and waits for in-flight git RPCs to exit before temp cleanup. */
+export async function closeRealStore(): Promise<void> {
+  if (!active && inFlightRpcs.size === 0) {
+    return;
+  }
+  closing = true;
+  listeners = [];
+  if (active) {
+    active = false;
+    resetRepoStoreForTest();
+  }
+  while (inFlightRpcs.size > 0) {
+    await Promise.allSettled([...inFlightRpcs]);
+  }
+}
+
 /** Runs the real store, bridge, RPC dispatcher and git. Only VS Code's postMessage pipe is faked. */
 export async function openRealStore(...repos: string[]): Promise<void> {
+  await closeRealStore();
+  closing = false;
+  active = true;
   installFakeWebviewHost();
   listeners = [];
   repoRoots = repos;
